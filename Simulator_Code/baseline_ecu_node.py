@@ -10,7 +10,7 @@ def on_message(priority, pgn, sa, timestamp, data):
     """
     콜백 함수: J1939 메시지가 수신되었을 때 호출됨
     """
-    print(f"[RECV] PGN: {pgn} (0x{pgn:04X}) | SA: {sa} | Data: {data.hex()}")
+    print(f"[RECV] PGN: {pgn} (0x{pgn:04X}) | SA: {sa} | Data: {bytes(data).hex()}")
 
 def main():
     print("=== J1939 가상 SILS 테스트베드 Baseline ===")
@@ -32,7 +32,8 @@ def main():
     
     # Notifier를 통해 화면 출력(on_message)과 CSV 저장을 동시 수행
     ecu.subscribe(on_message)
-    notifier = can.Notifier(bus, [csv_writer])
+    # can-j1939가 내부에 생성한 Notifier에 CSV Writer 리스너를 추가합니다.
+    ecu._notifier.add_listener(csv_writer)
     print(f"[Log] 모든 CAN 프레임이 {csv_file} 에 저장됩니다.")
 
     # 3. Controller Application (CA) 추가 및 Address Claiming 설정
