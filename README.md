@@ -33,6 +33,22 @@ A baseline script is provided to demonstrate the core J1939 functionalities incl
 python Simulator_Code/baseline_ecu_node.py
 ```
 
+All transmitted CAN frames are automatically saved to `Benchmark_Dataset/sils_dump_<timestamp>.csv`.
+
+### Parsing the Dump
+
+The raw CSV dump can be parsed into a human-readable format with full J1939 protocol decoding:
+
+```bash
+python Simulator_Code/parse_csv_dump.py Benchmark_Dataset/sils_dump_<timestamp>.csv --dbc "path/to/J1939DA JAN23.xlsx"
+```
+
+This will generate a `_parsed.csv` file with:
+- **CAN ID decomposition**: Priority, DP, PF, PS, SA, PGN
+- **SPN physical values**: Decoded using J1939DA standard scaling/offset rules
+- **Session PGN support**: Request (59904), ACK (59392), TP.CM/DT (60416/60160), Address Claimed (60928) are parsed via custom SPN definitions (SPN 25000+)
+- **Carry-forward updates**: Each row inherits the previous row's SPN values; only SPNs belonging to the current PGN are updated
+
 ## Features
 - **Strict Protocol Compliance**: Fully adheres to SAE J1939 Digital Annex for PGN transmission rates and SLOT scaling.
 - **Data-Driven Modeling**: Incorporates realistic CAN arbitration delays, processing jitter, and ambient traffic based on real-world datasets.
