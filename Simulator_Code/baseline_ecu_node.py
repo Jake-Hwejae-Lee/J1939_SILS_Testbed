@@ -18,12 +18,21 @@ def main():
     # 1. Electronic Control Unit (ECU) 인스턴스 생성
     ecu = j1939.ElectronicControlUnit()
     
-    # 2. CAN Bus 연결 (Mac/Windows에서도 돌아가도록 'virtual' 인터페이스 사용)
-    # 리눅스에서 vcan0를 쓸 경우: interface='socketcan', channel='vcan0' 로 변경
-    ecu.connect(interface='virtual', channel='sils_bus')
+    # 2. CAN Bus 연결 (가상 인터페이스)
+    bus = can.interface.Bus(interface='virtual', channel='sils_bus', receive_own_messages=True)
+    ecu.connect(bus)
     
-    # ECU가 수신하는 모든 메시지를 on_message 콜백과 연결
+    # [추가] CSV 덤퍼 (모든 트래픽 저장)
+    import os
+    dataset_dir = os.path.abspath(os.path.join(os.path.dirname(__name__), '../Benchmark_Dataset'))
+    os.makedirs(dataset_dir, exist_ok=True)
+    csv_file = os.path.join(dataset_dir, f'sils_dump_{time.strftime("%Y%m%d_%H%M%S")}.csv')
+    csv_writer = can.CSVWriter(csv_file)
+    
+    # Notifier를 통해 화면 출력(on_message)과 CSV 저장을 동시 수행
     ecu.subscribe(on_message)
+    notifier = can.Notifier(bus, [csv_writer])
+    print(f"[Log] 모든 CAN 프레임이 {csv_file} 에 저장됩니다.")
 
     # 3. Controller Application (CA) 추가 및 Address Claiming 설정
     # 고유한 NAME을 생성합니다 (차량 종류, 제조사, 기능 등을 정의)
