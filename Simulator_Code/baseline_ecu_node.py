@@ -25,7 +25,7 @@ def main():
     
     # [추가] CSV 덤퍼 (모든 트래픽 저장)
     import os
-    dataset_dir = os.path.abspath(os.path.join(os.path.dirname(__name__), '../Benchmark_Dataset'))
+    dataset_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '../Benchmark_Dataset'))
     os.makedirs(dataset_dir, exist_ok=True)
     csv_file = os.path.join(dataset_dir, f'sils_dump_{time.strftime("%Y%m%d_%H%M%S")}.csv')
     csv_writer = can.CSVWriter(csv_file)
