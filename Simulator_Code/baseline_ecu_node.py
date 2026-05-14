@@ -19,8 +19,9 @@ def main():
     ecu = j1939.ElectronicControlUnit()
     
     # 2. CAN Bus 연결 (가상 인터페이스)
-    bus = can.interface.Bus(interface='virtual', channel='sils_bus', receive_own_messages=True)
-    ecu.connect(bus)
+    # ECU가 내부적으로 버스를 생성합니다. (receive_own_messages=True 를 주어 자기가 보낸 패킷도 수신)
+    ecu.connect(interface='virtual', channel='sils_bus', receive_own_messages=True)
+    bus = ecu._bus
     
     # [추가] CSV 덤퍼 (모든 트래픽 저장)
     import os
