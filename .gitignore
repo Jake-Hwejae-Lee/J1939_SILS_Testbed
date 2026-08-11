@@ -1,7 +1,8 @@
-# Python Cache
+# Python Cache & Bytecode
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
 
 # Virtual Environments
 venv/
@@ -11,7 +12,7 @@ env/
 env.bak/
 venv.bak/
 
-# Environment Variables & Secrets (매우 중요)
+# Environment Variables & Secrets
 .env
 .env.*
 secrets.*
@@ -21,7 +22,7 @@ config.yaml
 *.key
 *.cert
 
-# IDE & Editor
+# IDE & OS Artifacts
 .vscode/
 .idea/
 *.swp
@@ -33,10 +34,13 @@ Thumbs.db
 logs/
 *.log
 *.sqlite3
+sync_log.txt
 
-# 임시 생성된 거대한 PCAP 파일이나 로컬 덤프 파일 방지 (의도치 않은 데이터 유출 방지)
-# 공식 벤치마크 데이터셋은 Benchmark_Dataset/ 하위에 명시적으로 추가하세요.
-# Benchmark_Dataset/ 이외의 폴더에 있는 pcap, csv 무시
+# Heavy Datasets & Proprietary Files (Strictly Ignored)
+*.xlsx
+*.parquet
+*.zip
+*.tar.gz
 *.pcap
 *.pcapng
 *.csv
