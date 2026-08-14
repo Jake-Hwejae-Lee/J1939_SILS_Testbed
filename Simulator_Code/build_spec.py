@@ -66,6 +66,7 @@ FORCE_SA = {
     65272: 3,    # TRF1  - Transmission
     61441: 11,   # EBC1  - Brakes
     65215: 11,   # EBC2  - Brakes
+    61449: 11,   # VDC2  - Brakes (차량 동적 안정성 제어: 조향각·요레이트·횡가속)
     256: 5,      # TC1   - Shift Console
     61440: 41,   # ERC1  - Retarder
     61455: 61,   # AT1OG1- Aftertreatment

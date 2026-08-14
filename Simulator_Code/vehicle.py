@@ -14,6 +14,7 @@ import random
 # 정차 시 출력축 0 rpm(엔진은 776rpm 공회전). 아래 조합이 이 계수와 일치한다.
 TIRE_RADIUS_M = 0.5      # 구동륜 유효 반경 (22.5" 계열)
 FINAL_DRIVE = 5.23       # 종감속비 (중형트럭 통상 4.88~5.57)
+TRACK_M = 2.0            # 윤거(좌우 바퀴 간격). 선회 시 좌우 휠 속도차 산출용
 
 
 @dataclass
@@ -164,6 +165,19 @@ SPN_MAP = {
     520: lambda s, r: s.retarder_pct,                         # Actual Retarder % Torque
     1085: lambda s, r: s.retarder_pct,                        # Retarder Selection
     976: lambda s, r: s.pto_on,                               # PTO Governor State
+    # --- 휠 속도 (EBC2 PGN 65215) ---
+    # 904 은 전축 속도이므로 차속과 같아야 한다 (구동륜 슬립 미모델링).
+    # 905~910 은 전축 대비 '상대' 속도로, 직진 중에는 0 이고 선회 중에는
+    # 좌우 바퀴가 궤적 반경 차이만큼 벌어진다:  Δv = yaw_rate × (트레드/2)
+    # 좌회전(yaw>0)에서 안쪽인 좌측이 느려지므로 좌측이 음수.
+    904: lambda s, r: s.speed,                                # Front Axle Speed
+    905: lambda s, r: -s.yaw_rate * TRACK_M / 2 * 3.6 + r.gauss(0, 0.02),   # FL
+    906: lambda s, r: +s.yaw_rate * TRACK_M / 2 * 3.6 + r.gauss(0, 0.02),   # FR
+    907: lambda s, r: -s.yaw_rate * TRACK_M / 2 * 3.6 + r.gauss(0, 0.02),   # RL1
+    908: lambda s, r: +s.yaw_rate * TRACK_M / 2 * 3.6 + r.gauss(0, 0.02),   # RR1
+    909: lambda s, r: -s.yaw_rate * TRACK_M / 2 * 3.6 + r.gauss(0, 0.02),   # RL2
+    910: lambda s, r: +s.yaw_rate * TRACK_M / 2 * 3.6 + r.gauss(0, 0.02),   # RR2
+
     # --- 횡방향 동특성 (VDC2 PGN 61449) ---
     1807: lambda s, r: s.steer_rad,                           # Steering Wheel Angle
     1811: lambda s, r: s.steer_turns,                         # Steering Wheel Turn Counter
@@ -184,15 +198,30 @@ SPN_MAP = {
 
 
 class StaticGen:
-    """SPN_MAP에 없는 신호용. 표준 범위 내에서 완만히 변하는 값을 만든다.
-    (실차의 '거의 고정이지만 미세 변동' 특성 재현)"""
+    """SPN_MAP 에 물리 모델이 없는 신호용 — hold-and-jump 생성기.
+
+    실차의 준정적 신호는 '느리게 흔들리는' 것이 아니라 '한동안 완전히 같은 값을
+    유지하다가 이따금 바뀐다'. 연속 프레임 페이로드 변화율을 재보면 이 그룹들의
+    중앙값은 0.06 수준이다 (물리 유도 그룹은 0.70).
+
+    따라서 값을 상수로 유지하고, 프레임마다 확률 p 로만 새 값을 뽑는다.
+    p 는 레퍼런스 차량에서 보정된 그룹 변화율에서 유도되므로 Class II 다
+    (p_spn 은 PGNFunction 이 그룹 변화율과 준정적 SPN 개수로 계산해 넘긴다).
+    p 가 주어지지 않으면 표준 범위 내 상수로 둔다 -- 임의의 흔들림을 만들지 않는다.
+    """
 
     def __init__(self, seed: int = 0):
         self.rng = random.Random(seed)
         self._base: dict[int, float] = {}
-        self._phase: dict[int, float] = {}
+        self._cur: dict[int, float] = {}
 
-    def value(self, sp: dict, t: float):
+    def _draw(self, spn: int, sp: dict, rmax: float, bits: int) -> float:
+        if bits <= 4:
+            return self._base[spn]
+        # 기준값 주변 ±2 % 로만 재추출 (실차의 준정적 신호는 작은 폭으로 움직인다)
+        return max(0.0, min(rmax, self._base[spn] * self.rng.uniform(0.98, 1.02)))
+
+    def value(self, sp: dict, t: float, p_change: float = None):
         spn = sp["spn"]
         rmax = sp.get("range_max")
         bits = sp.get("bits") or 8
@@ -204,8 +233,7 @@ class StaticGen:
                 self._base[spn] = float(self.rng.choice([0, 0, 0, 1]))
             else:
                 self._base[spn] = rmax * self.rng.uniform(0.35, 0.6)
-            self._phase[spn] = self.rng.uniform(0, 6.28)
-        b = self._base[spn]
-        if bits <= 4:
-            return b
-        return max(0.0, b * (1.0 + 0.01 * math.sin(0.05 * t + self._phase[spn])))
+            self._cur[spn] = self._base[spn]
+        if p_change and bits > 4 and self.rng.random() < p_change:
+            self._cur[spn] = self._draw(spn, sp, rmax, bits)
+        return self._cur[spn]

@@ -13,6 +13,8 @@ from typing import Optional
 
 SPEC_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                          "spec", "j1939_sils_spec.json")
+CALIB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "spec", "calibration_profiles.json")
 
 
 def load_spec(path: str = SPEC_PATH) -> dict:
@@ -21,6 +23,82 @@ def load_spec(path: str = SPEC_PATH) -> dict:
 
 
 SPEC = load_spec()
+
+
+# ============================================================ Class II 보정
+class Calibration:
+    """표준이 값을 확정하지 않은 파라미터(Class II)의 출처.
+
+    Class I 이 j1939_sils_spec.json 에서 오듯, Class II 는 이 파일에서 온다.
+    시뮬레이터 코드에는 이 값들을 직접 쓰지 않는다.
+
+    값은 실차 로그의 경험분포로 저장돼 있고(분위수 격자), 역CDF 보간으로
+    추출한다. 평균·표준편차만 쓰면 실차의 치우친 분포가 정규분포로 뭉개진다.
+    """
+
+    def __init__(self, name: str = None, path: str = CALIB_PATH):
+        with open(path, encoding="utf-8") as f:
+            self.doc = json.load(f)
+        meta = self.doc["meta"]
+        self.name = name or meta["default_profile"]
+        if self.name not in self.doc["profiles"]:
+            raise KeyError(f"unknown calibration profile: {self.name}")
+        self.prof = self.doc["profiles"][self.name]
+        self._order = [self.name] + [n for n in meta["fallback_order"] if n != self.name]
+        self.substitutions = {}          # 어떤 항목을 어느 프로파일에서 빌려왔는지
+
+    # ---- 조회 -------------------------------------------------------
+    def find(self, *path):
+        """프로파일에서 항목을 찾고, 없으면 fallback 순서대로 대체한다."""
+        for pname in self._order:
+            node = self.doc["profiles"].get(pname, {})
+            for k in path:
+                node = node.get(k) if isinstance(node, dict) else None
+                if node is None:
+                    break
+            if node is not None:
+                if pname != self.name:
+                    self.substitutions["/".join(path)] = pname
+                return node
+        return None
+
+    # ---- 추출 -------------------------------------------------------
+    def sample(self, rng, *path, lo=None, hi=None, default=None):
+        spec = self.find(*path)
+        if spec is None:
+            return default
+        if "uniform" in spec:
+            a, b = spec["uniform"]
+            v = rng.uniform(a, b)
+        elif "q" in spec and len(spec["q"]) >= 2:
+            q = spec["q"]
+            u = rng.random() * (len(q) - 1)
+            i = int(u)
+            j = min(i + 1, len(q) - 1)
+            v = q[i] + (q[j] - q[i]) * (u - i)
+        elif "mean" in spec:
+            v = rng.gauss(spec["mean"], spec.get("std", 0.0))
+        else:
+            return default
+        if lo is not None:
+            v = max(lo, v)
+        if hi is not None:
+            v = min(hi, v)
+        return v
+
+    def value(self, *path, key="p50", default=None):
+        spec = self.find(*path)
+        if spec is None:
+            return default
+        return spec.get(key, default) if isinstance(spec, dict) else spec
+
+    def report(self) -> str:
+        src = self.prof.get("source_dataset")
+        s = f"calibration profile '{self.name}' (source: {src})"
+        if self.substitutions:
+            s += "\n  substituted: " + ", ".join(f"{k} <- {v}" for k, v in
+                                                 sorted(self.substitutions.items()))
+        return s
 PROTO = SPEC["protocol_rules"]
 TP = PROTO["transport_protocol"]
 BAUD = PROTO["physical"]["baudrate_bps"]
@@ -141,10 +219,18 @@ class Jitter:
     실측(KW T270) 관측 지터 표준편차/주기 = 0.28%, 첨도가 높아 정규분포+드문 큰 지연 혼합."""
 
     def __init__(self, ratio: float = None, tail_p: float = 0.002,
-                 tail_mult: float = 6.0, rng: random.Random = None):
-        m = PROTO["jitter"]["measured"]
-        self.ratio = (ratio if ratio is not None
-                      else m["KW_T270_jitter_std_ratio"] * SCHED_JITTER_FACTOR)
+                 tail_mult: float = 6.0, rng: random.Random = None,
+                 calib: "Calibration" = None):
+        if ratio is not None:
+            self.ratio = ratio
+        elif calib is not None:
+            # 지터 크기는 표준이 정하지 않는다 -> Class II. 보정 프로파일에서 읽는다.
+            r = calib.value("periodic_jitter_std_ratio", key="p50")
+            self.ratio = (r if r else PROTO["jitter"]["measured"]
+                          ["KW_T270_jitter_std_ratio"]) * SCHED_JITTER_FACTOR
+        else:
+            m = PROTO["jitter"]["measured"]
+            self.ratio = m["KW_T270_jitter_std_ratio"] * SCHED_JITTER_FACTOR
         self.tail_p = tail_p
         self.tail_mult = tail_mult
         self.rng = rng or random.Random()

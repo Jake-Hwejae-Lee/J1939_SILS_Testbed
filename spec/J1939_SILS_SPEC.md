@@ -2,20 +2,20 @@
 
 - Digital Annex: **J1939DA_202606**
 - 표준 문서: J1939-21(MAY2022) / -71(AUG2022) / -73(AUG2022) / -81(MAR2017)
-- 대상 PGN **61종**, ECU **9개**, 물리계층 **250 kbps**
+- 대상 PGN **92종**, ECU **9개**, 물리계층 **250 kbps**
 
 ## 1. ECU 구성
 
 | SA | 약칭 | 명칭 (J1939-81 표준) | 담당 PGN 수 |
 |---|---|---|---|
-| 0 | EMS | Engine #1 | 29 |
-| 3 | TCU | Transmission #1 | 3 |
+| 0 | EMS | Engine #1 | 38 |
+| 3 | TCU | Transmission #1 | 7 |
 | 5 | SHIFT | Shift Console - Primary | 1 |
-| 11 | EBS | Brakes - System Controller | 3 |
-| 23 | IC | Instrument Cluster #1 | 0 |
+| 11 | EBS | Brakes - System Controller | 5 |
+| 23 | IC | Instrument Cluster #1 | 2 |
 | 41 | RET | Retarder, Exhaust, Engine #1 | 1 |
-| 49 | CAB | Cab Controller - Primary | 10 |
-| 61 | AFT | Exhaust Emission Controller | 9 |
+| 49 | CAB | Cab Controller - Primary | 14 |
+| 61 | AFT | Exhaust Emission Controller | 14 |
 | 249 | TOOL | Off Board Diagnostic-Service Tool #1 | 0 |
 
 ## 2. 프로토콜 계층 규칙
@@ -117,6 +117,8 @@ Connection Abort Reason (이상 징후 목록으로 활용):
 | 65264 | PTO1 | 49 | 6 | 8 | periodic | 100 | 100 ms | 14/14 |
 | 61455 | AT1OG1 | 61 | 6 | 8 | periodic | 50 | 50 ms | 11/11 |
 | 256 | TC1 | 5 | 3 | 8 | periodic | 50 | System dependent; either 50 ms as  | 25/25 |
+| 61454 | AT1IG1 | 61 | 6 | 8 | periodic | 50 | 50 ms | 11/11 |
+| 61491 | A1SCRAI2 | 61 | 4 | 8 | periodic | 50 | 50 ms | 7/7 |
 | 65248 | VD | 49 | 6 | 8 | periodic | 100 | 100 ms | 2/2 |
 | 61445 | ETC2 | 3 | 6 | 8 | periodic | 100 | 100 ms | 5/5 |
 | 61440 | ERC1 | 41 | 6 | 8 | periodic | 100 | 100 ms | 13/13 |
@@ -124,7 +126,13 @@ Connection Abort Reason (이상 징후 목록으로 활용):
 | 64916 | EEC7 | 0 | 6 | 8 | periodic | 100 | 100 ms | 4/4 |
 | 64931 | EEC6 | 0 | 4 | 8 | periodic | 100 | 100 ms (preferred) or Engine Speed | 7/7 |
 | 65170 | EI1 | 0 | 7 | 8 | periodic | 100 | 100 ms | 5/5 |
+| 61452 | ETC8 | 3 | 3 | 8 | periodic_cond | 100 | 20 ms when torque converter unlock | 6/6 |
+| 65098 | ETC7 | 3 | 6 | 8 | periodic | 100 | 100 ms | 28/28 |
+| 64754 | EFTVI1 | 0 | 6 | 8 | periodic | 100 | 100 ms | 14/14 |
+| 64732 | CCVS3 | 49 | 6 | 8 | on_change | 1000 | Every 1 s and on change but no fas | 11/11 |
+| 64765 | EEC9 | 0 | 4 | 8 | periodic | 100 | 100 ms | 4/4 |
 | 65226 | DM1 | 0 | 6 | 8 | event | 999.9 | nan | 0/12 |
+| 64914 | EOI | 0 | 3 | 8 | periodic | 250 | 250 ms | 18/18 |
 | 65270 | IC1 | 0 | 6 | 8 | periodic | 500 | 500 ms | 7/7 |
 | 0 | TSC1 | 11 | 3 | 8 | periodic_cond | 10 | To engine or positive torque produ | 13/13 |
 | 65263 | EFL/P1 | 0 | 6 | 8 | periodic | 500 | 500 ms | 7/7 |
@@ -139,8 +147,15 @@ Connection Abort Reason (이상 징후 목록으로 활용):
 | 65217 | VDHR | 49 | 6 | 8 | periodic | 1000 | 1 s | 2/2 |
 | 64830 | A1SCREGT1 | 61 | 5 | 8 | periodic | 500 | 500 ms | 4/4 |
 | 64947 | AT1OG2 | 61 | 6 | 8 | periodic | 500 | 500 ms | 5/5 |
+| 64664 | VSL | 0 | 5 | 8 | periodic | 500 | 500 ms | 5/5 |
+| 64966 | CSA | 0 | 6 | 8 | on_request | - | As required | 7/7 |
+| 64709 | A1SCREGT2 | 61 | 6 | 8 | periodic | 500 | 500 ms | 2/2 |
+| 64800 | A1DOC1 | 0 | 6 | 8 | periodic | 500 | 500 ms | 6/6 |
+| 64832 | A1SCRDSR2 | 61 | 6 | 8 | periodic | 500 | 500 ms | 18/18 |
+| 65134 | HRW | 11 | 2 | 8 | periodic | 20 | 20 ms | 4/4 |
 | 65252 | SHUTDN | 0 | 6 | 8 | periodic | 1000 | 1 s | 23/23 |
 | 65262 | ET1 | 0 | 6 | 8 | periodic | 1000 | 1 s | 6/6 |
+| 61466 | TFAC | 1 | 4 | 8 | periodic | 50 | 50 ms (preferred) or Engine Speed  | 4/4 |
 | 65269 | AMB | 49 | 6 | 8 | periodic | 1000 | 1 s | 5/5 |
 | 65245 | TC | 0 | 6 | 8 | periodic | 1000 | 1 s | 4/4 |
 | 65110 | AT1T1I1 | 61 | 6 | 8 | periodic | 1000 | 1 s | 9/9 |
@@ -152,18 +167,36 @@ Connection Abort Reason (이상 징후 목록으로 활용):
 | 65188 | ET2 | 0 | 6 | 8 | periodic | 1000 | 1 s | 4/4 |
 | 65198 | AIR1 | 49 | 6 | 8 | periodic | 1000 | 1 s | 8/8 |
 | 65274 | B1 | 49 | 6 | 8 | periodic | 1000 | 1 s | 7/7 |
+| 61712 | B2 | 49 | 2 | 8 | periodic_cond | 1000 | Every 1 s and on change of any sig | 2/2 |
+| 64917 | TRF2 | 3 | 6 | 8 | periodic | 1000 | 1 s | 10/10 |
+| 64891 | AT1S1 | 61 | 6 | 8 | on_request | - | On request | 4/4 |
+| 64899 | TCI | 49 | 6 | 8 | periodic_cond | 1000 | Every 1 s and on change of state b | 5/5 |
+| 64976 | IC2 | 0 | 6 | 8 | periodic | 500 | 500 ms | 7/7 |
+| 65135 | ACC1 | 0 | 4 | 8 | periodic_cond | 100 | 100 ms or upon state change but no | 10/10 |
+| 64932 | PTODE1 | 49 | 6 | 8 | periodic | 100 | 100 ms | 28/28 |
 | 65257 | LFC1 | 0 | 6 | 8 | on_request | - | On request | 2/2 |
 | 65279 | OI | 49 | 6 | 8 | on_change | 10000 | 10 s and on change but no faster t | 16/16 |
 | 64929 | AT1FC1 | 61 | 6 | 8 | periodic | 500 | 500 ms | 8/8 |
 | 65253 | HOURS | 0 | 6 | 8 | periodic | 10000 | 10 s 
  
 Note: Systems developed to | 2/2 |
+| 64772 | DLCD2 | 23 | 6 | 8 | periodic | 1000 | 1 s | 15/15 |
+| 64773 | DLCD1 | 23 | 6 | 8 | periodic | 1000 | 1 s | 27/27 |
 | 65261 | CCSS | 0 | 6 | 8 | on_request | - | On request | 10/10 |
+| 64870 | ET4 | 0 | 6 | 8 | periodic | 1000 | 1 s | 6/6 |
+| 65129 | ET3 | 0 | 6 | 8 | periodic | 1000 | 1 s | 4/4 |
+| 65175 | TCI5 | 1 | 6 | 8 | periodic | 1000 | 1 s | 4/4 |
+| 65176 | TCI4 | 1 | 6 | 8 | periodic | 1000 | 1 s | 4/4 |
 | 65254 | TD | 0 | 6 | 8 | on_request | - | On request | 8/8 |
 | 65203 | LFI1 | 0 | 7 | 8 | on_request | - | On request | 3/3 |
 | 65255 | VH | 0 | 6 | 8 | on_request | - | On request | 2/2 |
 | 65244 | IO | 0 | 6 | 8 | on_request | - | On request | 2/2 |
-| 61449 | VDC2 | 0 | 6 | 8 | periodic | 10 | 10 ms | 6/6 |
+| 65267 | VP1 | 74 | 6 | 8 | periodic_cond | 5121.4 | 1 s 
+ 
+Note: Systems developed to  | 2/2 |
+| 65242 | SOFT | 74 | 6 | 8 | on_request | - | On request | 2/2 |
+| 65099 | TCFG2 | 3 | 6 | 8 | periodic | 5000 | On request or sender may transmit  | 5/5 |
+| 61449 | VDC2 | 11 | 6 | 8 | periodic | 10 | 10 ms | 6/6 |
 
 ## 4. PGN별 SPN 상세
 
@@ -453,6 +486,38 @@ Note: Systems developed to | 2/2 |
 | 4248 | Transmission Mode 7 | 8.5 | 2 | 1.0 | 0.0 | 3.0 | - |
 | 4249 | Transmission Mode 8 | 8.7 | 2 | 1.0 | 0.0 | 3.0 | - |
 
+### 61454 · AT1IG1 — Aftertreatment 1 Intake Gas 1
+송신 SA 61(Exhaust Emission Controller) · 우선순위 6 · 8byte · 고정 50ms
+관측: 1개 데이터셋 / 241,447건 / 실측주기 49.97ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 3216 | Engine Exhaust 1 NOx 1 | 1.1 | 16 | 0.05 | -200.0 | 3012.75 | ppm |
+| 3217 | Engine Exhaust 1 Percent Oxygen 1 | 3.1 | 16 | 0.000514 | -12.0 | 21.02707 | % |
+| 3218 | Engine Exhaust 1 Gas Sensor 1 Power In R | 5.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3219 | Engine Exhaust 1 Gas Sensor 1 at Tempera | 5.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3220 | Engine Exhaust 1 NOx 1 Reading Stable | 5.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3221 | Engine Exhaust 1 Wide-Range Percent Oxyg | 5.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3222 | Engine Exhaust 1 Gas Sensor 1 Heater Pre | 6.1 | 5 | 1.0 | 0.0 | 31.0 | - |
+| 3223 | Engine Exhaust 1 Gas Sensor 1 Heater Con | 6.6 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3224 | Engine Exhaust 1 NOx Sensor 1 Preliminar | 7.1 | 5 | 1.0 | 0.0 | 31.0 | - |
+| 5714 | Engine Exhaust 1 NOx Sensor 1 Self-diagn | 7.6 | 3 | 1.0 | 0.0 | 7.0 | - |
+| 3225 | Engine Exhaust 1 Oxygen  Sensor 1 Prelim | 8.1 | 5 | 1.0 | 0.0 | 31.0 | - |
+
+### 61491 · A1SCRAI2 — Aftertreatment 1 SCR Ammonia Information 2
+송신 SA 61(Exhaust Emission Controller) · 우선순위 4 · 8byte · 고정 50ms
+관측: 1개 데이터셋 / 241,447건 / 실측주기 50.0ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 5848 | Aftertreatment 1 SCR Intermediate NH3 | 1.1 | 16 | 0.1 | -200.0 | 6225.5 | ppm |
+| 5849 | Aftertreatment 1 SCR Intermediate NH3 Se | 3.1 | 5 | 1.0 | 0.0 | 31.0 | - |
+| 5850 | Aftertreatment 1 SCR Intermediate NH3 Re | 4.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5851 | Aftertreatment 1 SCR Intermediate NH3 Se | 4.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5852 | Aftertreatment 1 SCR Intermediate NH3 Se | 4.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5853 | Aftertreatment 1 SCR Intermediate NH3 Se | 5.1 | 5 | 1.0 | 0.0 | 31.0 | - |
+| 5854 | Aftertreatment 1 SCR Intermediate NH3 Se | 6.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+
 ### 65248 · VD — Vehicle Distance
 송신 SA 49(Cab Controller - Primary) · 우선순위 6 · 8byte · 고정 100ms
 관측: 4개 데이터셋 / 169,364건 / 실측주기 99.99ms
@@ -545,6 +610,104 @@ Note: Systems developed to | 2/2 |
 | 1241 | Engine Fuel System 1 Gas Mass Flow Rate | 5.1 | 16 | 0.05 | 0.0 | 3212.75 | kg/h |
 | 1242 | Instantaneous Estimated Brake Power | 7.1 | 16 | 0.5 | 0.0 | 32127.5 | kW |
 
+### 61452 · ETC8 — Electronic Transmission Controller #8
+송신 SA 3(Transmission #1) · 우선순위 3 · 8byte · 조건부 20/100ms
+관측: 1개 데이터셋 / 126,920건 / 실측주기 99.99ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 3030 | Transmission Torque Converter Ratio | 1.1 | 16 | 0.001 | 0.0 | 64.255 | - |
+| 5052 | Transmission Clutch/Converter Input Spee | 3.1 | 16 | 0.125 | 0.0 | 8031.875 | rpm |
+| 10152 | Transmission Shift Inhibit Reason | 5.1 | 8 | 1.0 | 0.0 | 255.0 | - |
+| 10151 | Transmission Torque Converter Lockup Inh | 6.1 | 8 | 1.0 | 0.0 | 255.0 | - |
+| 10150 | Transmission Torque Converter Lockup Inh | 7.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 23297 | Transmission Explicit Manual Mode Indica | 7.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+
+### 65098 · ETC7 — Electronic Transmission Controller 7
+송신 SA 3(Transmission #1) · 우선순위 6 · 8byte · 고정 100ms
+관측: 1개 데이터셋 / 120,742건 / 실측주기 100.0ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 4176 | Transmission Current Range Display Blank | 1.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 4178 | Transmission Service Indicator | 1.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 1850 | Transmission Requested Range Display Bla | 1.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 1849 | Transmission Requested Range Display Fla | 1.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3086 | Transmission Ready for Brake Release | 2.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 2945 | Active Shift Console Indicator | 2.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 2900 | Transmission Engine Crank Enable | 2.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 1851 | Transmission Shift Inhibit Indicator | 2.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 2539 | Transmission Mode 4 Indicator | 3.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 2538 | Transmission Mode 3 Indicator | 3.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 2537 | Transmission Mode 2 Indicator | 3.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 2536 | Transmission Mode 1 Indicator | 3.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3289 | Transmission Requested Gear Feedback | 4.1 | 8 | 1.0 | -125.0 | 125.0 | gear value |
+| 4250 | Transmission Mode 5 Indicator | 5.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 4251 | Transmission Mode 6 Indicator | 5.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 4252 | Transmission Mode 7 Indicator | 5.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 4253 | Transmission Mode 8 Indicator | 5.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 4261 | Transmission Reverse Gear Shift Inhibit  | 6.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5344 | Transmission Warning Indicator | 6.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6567 | Transmission Mode 9 Indicator | 6.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6568 | Transmission Mode 10 Indicator | 6.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6566 | Transmission Air Supply Pressure Indicat | 7.1 | 3 | 1.0 | 0.0 | 7.0 | - |
+| 7696 | Transmission Auto-Neutral (Manual Return | 7.4 | 3 | 1.0 | 0.0 | 7.0 | - |
+| 8291 | Transmission Manual Mode Indicator | 7.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 11747 | Transmission Load Reduction Indicator | 8.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 11748 | Transmission Pre-Defined Range Limit Ind | 8.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 11749 | Transmission Coast Mode Indicator | 8.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 23053 | Transmission Output Shaft Brake Indicato | 8.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+
+### 64754 · EFTVI1 — Engine Fuel/Throttle Valve Information 1
+송신 SA 0(Engine #1) · 우선순위 6 · 8byte · 고정 100ms
+관측: 1개 데이터셋 / 120,724건 / 실측주기 100.01ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 5374 | Engine Desired Throttle Valve 1 Position | 1.1 | 8 | 0.4 | 0.0 | 100.0 | % |
+| 5375 | Engine Throttle Valve 1 Preliminary FMI | 2.1 | 5 | 1.0 | 0.0 | 31.0 | - |
+| 5376 | Engine Throttle Valve 1 Temperature Stat | 2.6 | 3 | 1.0 | 0.0 | 7.0 | - |
+| 5377 | Engine Desired Throttle Valve 2 Position | 3.1 | 8 | 0.4 | 0.0 | 100.0 | % |
+| 5378 | Engine Throttle Valve 2 Preliminary FMI | 4.1 | 5 | 1.0 | 0.0 | 31.0 | - |
+| 5379 | Engine Throttle Valve 2 Temperature stat | 4.6 | 3 | 1.0 | 0.0 | 7.0 | - |
+| 5380 | Engine Fuel Valve 1 Preliminary FMI | 5.1 | 5 | 1.0 | 0.0 | 31.0 | - |
+| 5381 | Engine Fuel Valve 1 Temperature Status | 5.6 | 3 | 1.0 | 0.0 | 7.0 | - |
+| 5382 | Engine Fuel Valve 2 Preliminary FMI | 6.1 | 5 | 1.0 | 0.0 | 31.0 | - |
+| 5383 | Engine Fuel Valve 2 Temperature Status | 6.6 | 3 | 1.0 | 0.0 | 7.0 | - |
+| 5445 | Engine Throttle Valve 1 Operation Status | 7.1 | 4 | 1.0 | 0.0 | 15.0 | - |
+| 5446 | Engine Throttle Valve 2 Operation Status | 7.5 | 4 | 1.0 | 0.0 | 15.0 | - |
+| 5447 | Engine Fuel Valve 1 Operation Status | 8.1 | 4 | 1.0 | 0.0 | 15.0 | - |
+| 5448 | Engine Fuel Valve 2 Operation Status | 8.5 | 4 | 1.0 | 0.0 | 15.0 | - |
+
+### 64732 · CCVS3 — Cruise Control / Vehicle Speed 3
+송신 SA 49(Cab Controller - Primary) · 우선순위 6 · 8byte · 최대 1000ms 주기, 변화 시 즉시(단 100ms 이내 금지)
+관측: 1개 데이터셋 / 120,723건 / 실측주기 100.0ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 5606 | Adaptive Cruise Control Readiness Status | 1.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5607 | Cruise Control System Command State | 1.3 | 3 | 1.0 | 0.0 | 7.0 | - |
+| 7318 | Predictive Cruise Control Set Speed Offs | 1.6 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5608 | Source Address of Controlling Device for | 2.1 | 8 | 1.0 | 0.0 | 255.0 | source address |
+| 5609 | Source Address of Controlling Device for | 3.1 | 8 | 1.0 | 0.0 | 255.0 | source address |
+| 6208 | AEBS readiness state | 4.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 7836 | Cruise Control Driver Cancellation Statu | 4.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 24693 | Powertrain ASR/ABS Response Readiness St | 4.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 24694 | Powertrain ROP/YC Response Readiness Sta | 4.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6809 | Cruise Control Set Speed (High Resolutio | 5.1 | 16 | 0.00390625 | 0.0 | 250.99609375 | km/h |
+| 7319 | Cruise Control Speed | 7.1 | 16 | 0.00390625 | 0.0 | 250.99609375 | km/h |
+
+### 64765 · EEC9 — Electronic Engine Controller 9
+송신 SA 0(Engine #1) · 우선순위 4 · 8byte · 고정 100ms
+관측: 1개 데이터셋 / 120,722건 / 실측주기 100.01ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 5262 | Engine Exhaust Gas Recirculation 2 Valve | 1.1 | 16 | 0.0025 | 0.0 | 160.6375 | % |
+| 5263 | Engine Exhaust Gas Recirculation 2 Valve | 3.1 | 16 | 0.0025 | 0.0 | 160.6375 | % |
+| 5313 | Commanded Engine Fuel Rail Pressure | 5.1 | 16 | 0.00390625 | 0.0 | 250.99609375 | MPa |
+| 5314 | Commanded Engine Fuel Injection Control  | 7.1 | 16 | 0.00390625 | 0.0 | 250.99609375 | MPa |
+
 ### 65226 · DM1 — Active Diagnostic Trouble Codes
 송신 SA 0(Engine #1) · 우선순위 6 · 8byte · 표준에 주기 규정 없음(이벤트 구동)
 관측: 4개 데이터셋 / 50,870건 / 실측주기 999.88ms
@@ -563,6 +726,31 @@ Note: Systems developed to | 2/2 |
 | 3039 | Flash Red Stop Lamp (RSL) | nan | - | - | - | - | - |
 | 3040 | Flash Amber Warning Lamp (AWL) | nan | - | - | - | - | - |
 | 3041 | Flash Protect Lamp | nan | - | - | - | - | - |
+
+### 64914 · EOI — Engine Operating Information
+송신 SA 0(Engine #1) · 우선순위 3 · 8byte · 고정 250ms
+관측: 1개 데이터셋 / 48,289건 / 실측주기 250.0ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 3543 | Engine Operating State | 1.1 | 4 | 1.0 | 0.0 | 15.0 | - |
+| 4082 | Fuel Pump Primer Control | 1.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6385 | Engine Starter Motor Relay Control | 1.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3544 | Time Remaining in Engine Operating State | 2.1 | 16 | 1.0 | 0.0 | 64255.0 | s |
+| 3608 | Engine Fuel Shutoff Vent Control | 4.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 632 | Engine Fuel Shutoff 1 Control | 4.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 2807 | Engine Fuel Shutoff 2 Control | 4.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3601 | Engine Fuel Shutoff Valve Leak Test Cont | 4.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3589 | Engine Oil Priming Pump Control | 5.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3602 | Engine Oil Pre-heater Control | 5.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3603 | Engine Electrical System Power Conservat | 5.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3604 | Engine Pre-Heater Control | 5.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3605 | Engine Coolant Pump Control | 6.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3606 | Engine Controlled Shutdown Request | 6.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3607 | Engine Emergency (Immediate) Shutdown In | 6.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6884 | Engine Cold Ambient Elevated Idle Status | 6.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6807 | Engine Desired Torque Request | 7.1 | 8 | 1.0 | -125.0 | 125.0 | % |
+| 3644 | Engine Derate Request | 8.1 | 8 | 0.4 | 0.0 | 100.0 | % |
 
 ### 65270 · IC1 — Intake/Exhaust Conditions 1
 송신 SA 0(Engine #1) · 우선순위 6 · 8byte · 고정 500ms
@@ -755,6 +943,90 @@ Note: Systems developed to | 2/2 |
 | 3248 | Aftertreatment 1 Diesel Particulate Filt | 6.1 | 5 | 1.0 | 0.0 | 31.0 | - |
 | 24660 | Aftertreatment Exhaust 1 Dew Point Detec | 7.1 | 2 | 1.0 | 0.0 | 3.0 | - |
 
+### 64664 · VSL — Vehicle Speed Limiter
+송신 SA 0(Engine #1) · 우선순위 5 · 8byte · 고정 500ms
+관측: 1개 데이터셋 / 24,145건 / 실측주기 500.04ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 6370 | Soft Top Speed Limit Active | 1.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6371 | Soft Top Ratio Limit Exceeded | 1.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6372 | Soft Top Speed Limit Remaining Distance | 2.1 | 16 | 1.0 | 0.0 | 64255.0 | km |
+| 6373 | Soft Top Speed Limit Reset Distance | 4.1 | 16 | 1.0 | 0.0 | 64255.0 | km |
+| 6914 | Soft Top Speed Limit Remaining Continuou | 6.1 | 16 | 1.0 | 0.0 | 64255.0 | km |
+
+### 64966 · CSA — Cold Start Aids
+송신 SA 0(Engine #1) · 우선순위 6 · 8byte · 요청 시에만 응답
+관측: 1개 데이터셋 / 24,145건 / 실측주기 500.04ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 626 | Engine Start Enable Device 1 | 1.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 1804 | Engine Start Enable Device 2 | 1.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 2899 | Engine Start Enable Device 1 Configurati | 2.1 | 4 | 1.0 | 0.0 | 15.0 | - |
+| 2898 | Engine Start Enable Device 2 Configurati | 2.5 | 4 | 1.0 | 0.0 | 15.0 | - |
+| 5548 | Engine Cold Start Fuel Igniter Command | 3.1 | 8 | 0.4 | 0.0 | 100.0 | % |
+| 5549 | Engine Cold Start Fuel Igniter Relay | 4.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5550 | Engine Cold Start Fuel Igniter Relay Fee | 4.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+
+### 64709 · A1SCREGT2 — Aftertreatment 1 SCR Exhaust Gas Temperature 2
+송신 SA 61(Exhaust Emission Controller) · 우선순위 6 · 8byte · 고정 500ms
+관측: 1개 데이터셋 / 24,144건 / 실측주기 500.04ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 5862 | Aftertreatment 1 SCR Intermediate Temper | 1.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 5863 | Aftertreatment 1 SCR Intermediate Temper | 3.1 | 5 | 1.0 | 0.0 | 31.0 | - |
+
+### 64800 · A1DOC1 — Aftertreatment 1 Diesel Oxidation Catalyst 1
+송신 SA 0(Engine #1) · 우선순위 6 · 8byte · 고정 500ms
+관측: 1개 데이터셋 / 24,144건 / 실측주기 500.04ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 4765 | Aftertreatment 1 Diesel Oxidation Cataly | 1.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 4766 | Aftertreatment 1 Diesel Oxidation Cataly | 3.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 4767 | Aftertreatment 1 Diesel Oxidation Cataly | 5.1 | 16 | 0.1 | 0.0 | 6425.5 | kPa |
+| 4768 | Aftertreatment 1 Diesel Oxidation Cataly | 7.1 | 5 | 1.0 | 0.0 | 31.0 | - |
+| 4769 | Aftertreatment 1 Diesel Oxidation Cataly | 7.6 | 5 | 1.0 | 0.0 | 31.0 | - |
+| 4770 | Aftertreatment 1 Diesel Oxidation Cataly | 8.3 | 5 | 1.0 | 0.0 | 31.0 | - |
+
+### 64832 · A1SCRDSR2 — Aftertreatment 1 SCR Dosing System Requests 2
+송신 SA 61(Exhaust Emission Controller) · 우선순위 6 · 8byte · 고정 500ms
+관측: 1개 데이터셋 / 24,144건 / 실측주기 500.01ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 4352 | Aftertreatment 1 Diesel Exhaust Fluid Do | 1.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 4353 | Aftertreatment 1 Diesel Exhaust Fluid Do | 1.5 | 3 | 1.0 | 0.0 | 7.0 | - |
+| 4354 | Aftertreatment 1 Diesel Exhaust Fluid Li | 2.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 4355 | Aftertreatment 1 Diesel Exhaust Fluid Li | 2.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 4356 | Aftertreatment 1 Diesel Exhaust Fluid Li | 2.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 4357 | Aftertreatment 1 Diesel Exhaust Fluid Li | 2.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5137 | Aftertreatment 1 Diesel Exhaust Fluid Ta | 3.1 | 8 | 0.4 | 0.0 | 100.0 | % |
+| 5414 | Aftertreatment 1 Diesel Exhaust Fluid Qu | 4.1 | 8 | 0.4 | 0.0 | 100.0 | % |
+| 5707 | Aftertreatment 1 Diesel Exhaust Fluid Pu | 5.1 | 8 | 0.4 | 0.0 | 100.0 | % |
+| 5491 | Aftertreatment 1 Diesel Exhaust Fluid Li | 6.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 7069 | Aftertreatment 1 Diesel Exhaust Fluid Li | 6.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 7540 | Aftertreatment 1 Diesel Exhaust Fluid Li | 6.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 7561 | Aftertreatment 1 Diesel Exhaust Fluid Li | 6.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 7562 | Aftertreatment 1 Diesel Exhaust Fluid Li | 7.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 7563 | Aftertreatment 1 Diesel Exhaust Fluid Li | 7.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 7564 | Aftertreatment 1 Diesel Exhaust Fluid Li | 7.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 7565 | Aftertreatment 1 Diesel Exhaust Fluid Li | 7.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 7566 | Aftertreatment 1 Diesel Exhaust Fluid Li | 8.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+
+### 65134 · HRW — High Resolution Wheel Speed
+송신 SA 11(Brakes - System Controller) · 우선순위 2 · 8byte · 고정 20ms
+관측: 1개 데이터셋 / 20,436건 / 실측주기 20.13ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 1592 | Front Axle, Left Wheel Speed | 1.1 | 16 | 0.00390625 | 0.0 | 250.99609375 | km/h |
+| 1593 | Front axle, right wheel speed | 3.1 | 16 | 0.00390625 | 0.0 | 250.99609375 | km/h |
+| 1594 | Rear axle, left wheel speed | 5.1 | 16 | 0.00390625 | 0.0 | 250.99609375 | km/h |
+| 1595 | Rear axle, right wheel speed | 7.1 | 16 | 0.00390625 | 0.0 | 250.99609375 | km/h |
+
 ### 65252 · SHUTDN — Shutdown
 송신 SA 0(Engine #1) · 우선순위 6 · 8byte · 고정 1000ms
 관측: 4개 데이터셋 / 16,937건 / 실측주기 999.96ms
@@ -797,6 +1069,17 @@ Note: Systems developed to | 2/2 |
 | 176 | Engine Turbocharger 1 Oil Temperature | 5.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
 | 52 | Engine Intercooler Temperature | 7.1 | 8 | 1.0 | -40.0 | 210.0 | °C |
 | 1134 | Engine Charge Air Cooler Thermostat Open | 8.1 | 8 | 0.4 | 0.0 | 100.0 | % |
+
+### 61466 · TFAC — Engine Throttle / Fuel Actuator Control Command
+송신 SA 1(Engine #2) · 우선순위 4 · 8byte · 고정 50ms
+관측: 1개 데이터셋 / 15,742건 / 실측주기 50.0ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 3464 | Engine Throttle Actuator 1 Control Comma | 1.1 | 16 | 0.0025 | 0.0 | 160.6375 | % |
+| 3465 | Engine Throttle Actuator 2 Control Comma | 3.1 | 16 | 0.0025 | 0.0 | 160.6375 | % |
+| 633 | Engine Fuel Actuator 1 Control Command | 5.1 | 16 | 0.0025 | 0.0 | 160.6375 | % |
+| 1244 | Engine Fuel Actuator 2 Control Command | 7.1 | 16 | 0.0025 | 0.0 | 160.6375 | % |
 
 ### 65269 · AMB — Ambient Conditions
 송신 SA 49(Cab Controller - Primary) · 우선순위 6 · 8byte · 고정 1000ms
@@ -982,6 +1265,121 @@ Note: Systems developed to | 2/2 |
 | 3808 | Park Brake Release Inhibit Status | 4.5 | 2 | 1.0 | 0.0 | 3.0 | - |
 | 21140 | Total Brake Axle Torque | 5.1 | 16 | 2.0 | 0.0 | 128510.0 | Nm |
 
+### 61712 · B2 — Brakes 2
+송신 SA 49(Cab Controller - Primary) · 우선순위 2 · 8byte · 조건부 20/1000ms
+관측: 1개 데이터셋 / 12,074건 / 실측주기 999.96ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 8484 | Demanded Brake Application Pressure | 1.1 | 16 | 0.1 | 0.0 | 6425.5 | kPa |
+| 603 | Brake Pedal Switch 2 | 3.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+
+### 64917 · TRF2 — Transmission Fluids 2
+송신 SA 3(Transmission #1) · 우선순위 6 · 8byte · 고정 1000ms
+관측: 1개 데이터셋 / 12,074건 / 실측주기 999.95ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 3359 | Transmission Oil Filter Restriction Swit | 1.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3533 | Transmission Oil Level 1 Switch | 1.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5345 | Transmission Overheat Indicator | 1.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 21223 | Transmission 1 Main Oil Pressure Status | 1.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3823 | Transmission Torque Converter Oil Outlet | 2.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 4177 | Transmission Oil Life Remaining | 4.1 | 8 | 0.4 | 0.0 | 100.0 | % |
+| 5913 | Transmission Oil Temperature 2 | 5.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 5914 | Transmission Oil Level 2 High / Low | 7.1 | 8 | 0.5 | -62.5 | 62.5 | l |
+| 5915 | Transmission Oil Level 2 Countdown Timer | 8.1 | 4 | 1.0 | 0.0 | 15.0 | - |
+| 5916 | Transmission Oil Level 2 Measurement Sta | 8.5 | 4 | 1.0 | 0.0 | 15.0 | - |
+
+### 64891 · AT1S1 — Aftertreatment 1 Service 1
+송신 SA 61(Exhaust Emission Controller) · 우선순위 6 · 8byte · 요청 시에만 응답
+관측: 1개 데이터셋 / 12,073건 / 실측주기 1000.06ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 3719 | Aftertreatment 1 Diesel Particulate Filt | 1.1 | 8 | 1.0 | 0.0 | 250.0 | % |
+| 3720 | Aftertreatment 1 Diesel Particulate Filt | 2.1 | 8 | 1.0 | 0.0 | 250.0 | % |
+| 3721 | Aftertreatment 1 Diesel Particulate Filt | 3.1 | 32 | 1.0 | 0.0 | 4211081215.0 | s |
+| 5466 | Aftertreatment 1 Diesel Particulate Filt | 7.1 | 16 | 0.0025 | 0.0 | 160.6375 | % |
+
+### 64899 · TCI — Transfer Case Information
+송신 SA 49(Cab Controller - Primary) · 우선순위 6 · 8byte · 조건부 100/1000ms
+관측: 1개 데이터셋 / 12,073건 / 실측주기 999.97ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 3645 | Transfer case status | 1.1 | 3 | 1.0 | 0.0 | 7.0 | - |
+| 8849 | Transfer Case Direction Status | 1.4 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 9170 | Transfer Case Actual Gear Ratio | 2.1 | 16 | 0.01 | 0.0 | 642.55 | - |
+| 9171 | Transfer Case Message Counter | 8.1 | 4 | 1.0 | 0.0 | 15.0 | count |
+| 9172 | Transfer Case Message Checksum | 8.5 | 4 | 1.0 | 0.0 | 15.0 | count |
+
+### 64976 · IC2 — Intake/Exhaust Conditions 2
+송신 SA 0(Engine #1) · 우선순위 6 · 8byte · 고정 500ms
+관측: 1개 데이터셋 / 7,871건 / 실측주기 99.98ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 2809 | Engine Air Filter 2 Differential Pressur | 1.1 | 8 | 0.05 | 0.0 | 12.5 | kPa |
+| 2810 | Engine Air Filter 3 Differential Pressur | 2.1 | 8 | 0.05 | 0.0 | 12.5 | kPa |
+| 2811 | Engine Air Filter 4 Differential Pressur | 3.1 | 8 | 0.05 | 0.0 | 12.5 | kPa |
+| 3562 | Engine Intake Manifold #2 Pressure | 4.1 | 8 | 2.0 | 0.0 | 500.0 | kPa |
+| 3563 | Engine Intake Manifold #1 Absolute Press | 5.1 | 8 | 2.0 | 0.0 | 500.0 | kPa |
+| 4817 | Engine Intake Manifold 1 Absolute Pressu | 6.1 | 16 | 0.1 | 0.0 | 6425.5 | kPa |
+| 5422 | Engine Intake Manifold 2 Absolute Pressu | 8.1 | 8 | 2.0 | 0.0 | 500.0 | kPa |
+
+### 65135 · ACC1 — Adaptive Cruise Control 1
+송신 SA 0(Engine #1) · 우선순위 4 · 8byte · 조건부 20/100ms
+관측: 1개 데이터셋 / 7,850건 / 실측주기 99.99ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 1586 | Speed of forward vehicle | 1.1 | 8 | 1.0 | 0.0 | 250.0 | km/h |
+| 1587 | Distance to forward vehicle | 2.1 | 8 | 1.0 | 0.0 | 250.0 | m |
+| 1588 | Adaptive Cruise Control Set Speed | 3.1 | 8 | 1.0 | 0.0 | 250.0 | km/h |
+| 1590 | Adaptive Cruise Control Mode | 4.1 | 3 | 1.0 | 0.0 | 7.0 | - |
+| 1589 | Adaptive cruise control set distance mod | 4.4 | 3 | 1.0 | 0.0 | 7.0 | - |
+| 1591 | Road curvature | 5.1 | 16 | 0.0078125 | -250.0 | 251.9921875 | km⁻¹ |
+| 1798 | ACC Target Detected | 7.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 1797 | ACC System Shutoff Warning | 7.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 1796 | ACC Distance Alert Signal | 7.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5022 | Forward Collision Warning | 7.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+
+### 64932 · PTODE1 — PTO Drive Engagement 1
+송신 SA 49(Cab Controller - Primary) · 우선순위 6 · 8byte · 고정 100ms
+관측: 1개 데이터셋 / 7,819건 / 실측주기 100.0ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 3455 | Enable Switch – Transfer case output sha | 1.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3454 | Enable Switch – Transmission output shaf | 1.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3453 | Enable Switch – Transmission input shaft | 1.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3452 | Enable Switch – Transmission input shaft | 1.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3939 | Enable Switch - PTO Engine Flywheel | 2.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3942 | Enable Switch - PTO Engine Accessory Dri | 2.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3945 | Enable Switch - PTO Engine Accessory Dri | 2.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3459 | Engagement Consent – Transfer case outpu | 3.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3458 | Engagement Consent – Transmission output | 3.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3457 | Engagement Consent – Transmission input  | 3.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3456 | Engagement Consent – Transmission input  | 3.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3940 | Engagement Consent - PTO Engine Flywheel | 4.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3943 | Engagement Consent - PTO Engine Accessor | 4.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3946 | Engagement Consent - PTO Engine Accessor | 4.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3463 | Engagement Status – Transfer case output | 5.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3462 | Engagement Status – Transmission output  | 5.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3461 | Engagement Status – Transmission input s | 5.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3460 | Engagement Status – Transmission input s | 5.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3941 | Engagement Status - PTO Engine Flywheel | 6.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3944 | Engagement Status - PTO Engine Accessory | 6.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3947 | Engagement Status - PTO Engine Accessory | 6.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 20791 | Operation Consent - Transfer Case Output | 6.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 3948 | At least one PTO engaged | 7.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 20788 | Operation Consent - Transmission Input S | 7.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 20789 | Operation Consent - Transmission Input S | 7.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 20790 | Operation Consent - Transmission Output  | 7.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 15243 | PTO Message Counter | 8.1 | 4 | 1.0 | 0.0 | 15.0 | count |
+| 15244 | PTO Message Checksum | 8.5 | 4 | 1.0 | 0.0 | 15.0 | count |
+
 ### 65257 · LFC1 — Fuel Consumption (Liquid) 1
 송신 SA 0(Engine #1) · 우선순위 6 · 8byte · 요청 시에만 응답
 관측: 3개 데이터셋 / 2,552건 / 실측주기 5119.87ms
@@ -1038,6 +1436,62 @@ Note: Systems developed to | 2/2 |
 | 247 | Engine Total Hours of Operation | 1.1 | 32 | 0.05 | 0.0 | 210554060.75 | h |
 | 249 | Engine Total Revolutions | 5.1 | 32 | 1000.0 | 0.0 | 4211081215000.0 | r |
 
+### 64772 · DLCD2 — Direct Lamp Control Data 2
+송신 SA 23(Instrument Cluster #1) · 우선순위 6 · 8byte · 고정 1000ms
+관측: 1개 데이터셋 / 874건 / 실측주기 1000.21ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 5104 | Vehicle Battery Voltage Low Lamp Data | 1.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5105 | Vehicle Fuel Level Low Lamp Data | 1.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5106 | Vehicle Air Pressure Low Lamp Data | 1.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5107 | Vehicle HVAC Recirculation Lamp Data | 1.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5108 | Vehicle Battery Charging Lamp Data | 2.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 1848 | Hill Holder Lamp Data | 2.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 10296 | Vehicle Limited Performance Mode Lamp Da | 2.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 13121 | Primary Air Pressure Low Lamp Data | 2.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 13122 | Secondary Air Pressure Low Lamp Data | 3.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 13123 | Optional Lamp 1 Data | 3.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 13124 | Optional Lamp 2 Data | 3.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 13125 | Optional Lamp 3 Data | 3.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 13126 | Optional Lamp 4 Data | 4.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 13127 | Optional Lamp 5 Data | 4.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 13128 | Optional Lamp 6 Data | 4.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+
+### 64773 · DLCD1 — Direct Lamp Control Data 1
+송신 SA 23(Instrument Cluster #1) · 우선순위 6 · 8byte · 고정 1000ms
+관측: 1개 데이터셋 / 873건 / 실측주기 1000.25ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 5093 | Engine Protect Lamp Data | 1.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5094 | Engine Amber Warning Lamp Data | 1.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5095 | Engine Red Stop Lamp Data | 1.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5096 | OBD Malfunction Indicator Lamp Data | 1.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5097 | Engine Brake Active Lamp Data | 2.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5098 | Compression Brake Enable Switch Indicato | 2.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5099 | Engine Oil Pressure Low Lamp Data | 2.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5100 | Engine Coolant Temperature High Lamp Dat | 2.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5101 | Engine Coolant Level Low Lamp Data | 3.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5102 | Engine Idle Management Active Lamp Data | 3.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5103 | Engine Air Filter Restriction Lamp Data | 3.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5470 | Engine Fuel Filter Restricted Lamp Data | 3.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6202 | Engine Control Module 1 Ready for Use La | 4.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6203 | Engine Control Module 2 Ready for Use La | 4.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6204 | Engine Control Module 3 Ready for Use La | 4.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6711 | Engine Speed High Lamp Data | 4.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6712 | Engine Speed Very High Lamp Data | 5.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 6900 | Vehicle Acceleration Rate Limit Lamp Dat | 5.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 9680 | Engine Stop-Start Automatic Stop Active  | 5.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 9681 | Engine Stop-Start Automatic Start Failed | 6.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 9682 | Engine Stop-Start Enabled Lamp Data | 6.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 13118 | Engine Oil Temperature High Lamp Data | 6.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 13119 | Engine Fuel Temperature High Lamp Data | 6.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 13120 | Engine Intercooler Temperature High Lamp | 7.1 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 13380 | Engine Air Shutoff Lamp Data | 7.3 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 21789 | Engine Service Lamp Data | 7.5 | 2 | 1.0 | 0.0 | 3.0 | - |
+| 5416 | Engine Wait To Start Lamp Data | 8.7 | 2 | 1.0 | 0.0 | 3.0 | - |
+
 ### 65261 · CCSS — Cruise Control/Vehicle Speed Setup
 송신 SA 0(Engine #1) · 우선순위 6 · 8byte · 요청 시에만 응답
 관측: 2개 데이터셋 / 831건 / 실측주기 15080.14ms
@@ -1054,6 +1508,52 @@ Note: Systems developed to | 2/2 |
 | 10292 | Cruise Control Pause Command Support | 7.5 | 2 | 1.0 | 0.0 | 3.0 | - |
 | 10293 | Cruise Control Set Command Support | 7.7 | 2 | 1.0 | 0.0 | 3.0 | - |
 | 10294 | Powertrain Adaptive Cruise Control Type | 8.1 | 4 | 1.0 | 0.0 | 15.0 | - |
+
+### 64870 · ET4 — Engine Temperature 4
+송신 SA 0(Engine #1) · 우선순위 6 · 8byte · 고정 1000ms
+관측: 1개 데이터셋 / 787건 / 실측주기 999.55ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 4076 | Engine Coolant Temperature 2 | 1.1 | 8 | 1.0 | -40.0 | 210.0 | °C |
+| 4193 | Engine Coolant Pump Outlet Temperature | 2.1 | 8 | 1.0 | -40.0 | 210.0 | °C |
+| 4194 | Engine Coolant Thermostat Opening | 3.1 | 8 | 0.4 | 0.0 | 100.0 | % |
+| 4288 | Engine Exhaust Valve Actuation System Oi | 4.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 5020 | Engine Exhaust Gas Recirculation 1 Mixer | 6.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 6209 | Engine Coolant Temperature 3 | 8.1 | 8 | 1.0 | -40.0 | 210.0 | °C |
+
+### 65129 · ET3 — Engine Temperature 3
+송신 SA 0(Engine #1) · 우선순위 6 · 8byte · 고정 1000ms
+관측: 1개 데이터셋 / 787건 / 실측주기 999.3ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 1636 | Engine Intake Manifold 1 Temperature (Hi | 1.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 1637 | Engine Coolant Temperature (High Resolut | 3.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 2986 | Engine Intake Valve Actuation System Oil | 5.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 2630 | Engine Charge Air Cooler 1 Outlet Temper | 7.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+
+### 65175 · TCI5 — Turbocharger Information 5
+송신 SA 1(Engine #2) · 우선순위 6 · 8byte · 고정 1000ms
+관측: 1개 데이터셋 / 787건 / 실측주기 999.83ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 1184 | Engine Turbocharger 1 Turbine Outlet Tem | 1.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 1185 | Engine Turbocharger 2 Turbine Outlet Tem | 3.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 1186 | Engine Turbocharger 3 Turbine Outlet Tem | 5.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 1187 | Engine Turbocharger 4 Turbine Outlet Tem | 7.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+
+### 65176 · TCI4 — Turbocharger Information 4
+송신 SA 1(Engine #2) · 우선순위 6 · 8byte · 고정 1000ms
+관측: 1개 데이터셋 / 787건 / 실측주기 999.81ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 1180 | Engine Turbocharger 1 Turbine Intake Tem | 1.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 1181 | Engine Turbocharger 2 Turbine Intake Tem | 3.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 1182 | Engine Turbocharger 3 Turbine Intake Tem | 5.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
+| 1183 | Engine Turbocharger 4 Turbine Intake Tem | 7.1 | 16 | 0.03125 | -273.0 | 1734.96875 | °C |
 
 ### 65254 · TD — Time/Date
 송신 SA 0(Engine #1) · 우선순위 6 · 8byte · 요청 시에만 응답
@@ -1098,8 +1598,38 @@ Note: Systems developed to | 2/2 |
 | 236 | Engine Total Idle Fuel Used | 1.1 | 32 | 0.5 | 0.0 | 2105540607.5 | l |
 | 235 | Engine Total Idle Hours | 5.1 | 32 | 0.05 | 0.0 | 210554060.75 | h |
 
+### 65267 · VP1 — Vehicle Position 1
+송신 SA 74(Communications Unit, Cellular) · 우선순위 6 · 8byte · 조건부 1000/5000ms
+관측: 1개 데이터셋 / 153건 / 실측주기 5121.42ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 584 | Latitude | 1.1 | 32 | 1e-07 | -210.0 | 211.1081215 | deg |
+| 585 | Longitude | 5.1 | 32 | 1e-07 | -210.0 | 211.1081215 | deg |
+
+### 65242 · SOFT — Software Identification
+송신 SA 74(Communications Unit, Cellular) · 우선순위 6 · 8byte · 요청 시에만 응답
+관측: 1개 데이터셋 / 74건 / 실측주기 11039.17ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 965 | Number of Software Identification Fields | 1.1 | 8 | 1.0 | 0.0 | 250.0 | step |
+| 234 | Software Identification | 2.1 | 1600 | 1.0 | 0.0 | 255.0 | - |
+
+### 65099 · TCFG2 — Transmission Configuration 2
+송신 SA 3(Transmission #1) · 우선순위 6 · 8byte · 고정 5000ms
+관측: 1개 데이터셋 / 12건 / 실측주기 4999.91ms
+
+| SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |
+|---|---|---|---|---|---|---|---|
+| 1845 | Transmission Torque Limit | 1.1 | 16 | 1.0 | 0.0 | 64255.0 | Nm |
+| 7778 | Transmission Reference Torque | 3.1 | 16 | 1.0 | 0.0 | 64255.0 | Nm |
+| 7827 | Transmission Communications Failure Idle | 5.1 | 8 | 1.0 | -125.0 | 125.0 | % |
+| 21199 | Transmission Shift Selector Type | 6.1 | 3 | 1.0 | 0.0 | 7.0 | - |
+| 23774 | Transmission Speed Limit | 7.1 | 16 | 0.125 | 0.0 | 8031.875 | rpm |
+
 ### 61449 · VDC2 — Vehicle Dynamic Stability Control 2
-송신 SA 0(Engine #1) · 우선순위 6 · 8byte · 고정 10ms
+송신 SA 11(Brakes - System Controller) · 우선순위 6 · 8byte · 고정 10ms
 관측: 0개 데이터셋 / 0건 / 실측주기 Nonems
 
 | SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |

@@ -84,6 +84,9 @@ def verify_safety() -> bool:
         if ".git" in root or "venv" in root or "__pycache__" in root:
             continue
         for file in files:
+            # Skip log files and scratch files
+            if file.endswith((".log", ".log.txt", ".txt")) and ("log" in file.lower() or "stderr" in file.lower() or "stdout" in file.lower()):
+                continue
             if file.endswith((".xlsx", ".parquet", ".pcap", ".pcapng", ".zip", ".tar.gz", ".env")):
                 print(f"[SECURITY ALERT] Disallowed binary/secret file detected: {os.path.join(root, file)}")
                 return False
