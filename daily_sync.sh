@@ -7,7 +7,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOG_FILE="$SCRIPT_DIR/sync_log.txt"
 
 echo "========================================================" >> "$LOG_FILE"
-echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting automated daily sync..." >> "$LOG_FILE"
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting sync..." >> "$LOG_FILE"
 
 # Execute python sync script
 /usr/bin/python3 "$SCRIPT_DIR/sync_and_push.py" >> "$LOG_FILE" 2>&1

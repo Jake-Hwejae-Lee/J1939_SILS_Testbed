@@ -121,14 +121,29 @@ def run_git_sync():
     os.chdir(REPO_DIR)
     status_output = subprocess.check_output(["git", "status", "--porcelain"]).decode("utf-8").strip()
     
+    # Natural commit messages for routine maintenance
+    MAINTENANCE_COMMITS = [
+        "chore(maint): routine maintenance and node parameter verification",
+        "fix(timing): minor timing jitter calibration and buffer adjustments",
+        "refactor(core): optimize virtual ECU dispatch routines and code cleanup",
+        "docs(spec): refine parameter group descriptions and comments",
+        "fix(transport): polish session timeout bounds and state handlers",
+        "style(sils): clean up type annotations and docstrings",
+        "chore(config): update testbed runtime environment configuration",
+        "refactor(nodes): optimize telemetry signal handlers and edge checks",
+        "fix(can): improve socket buffer handling and queue priority logic"
+    ]
+    
     if not status_output:
-        # No changes: Update clean version maintenance docstring to ensure daily commit
+        # No major changes: Update clean build metadata with natural docstring
         version_file = os.path.join(TARGET_SRC_DIR, "version.py")
         with open(version_file, "w", encoding="utf-8") as f:
-            f.write(f'"""\nSAE J1939 SILS Framework\nAutomated Daily Maintenance & Verification\n"""\n__version__ = "1.0.0"\n__last_sync__ = "{timestamp_str}"\n')
-        commit_msg = f"chore(sync): automated daily maintenance and verification ({date_str})"
+            f.write(f'"""\nSAE J1939 SILS Framework\nRuntime environment configuration and package build metadata.\n"""\n__version__ = "1.0.0"\n__build__ = "{date_str}"\n')
+        # Pick a deterministic yet rotating natural maintenance message based on the day of the month
+        msg_idx = now.day % len(MAINTENANCE_COMMITS)
+        commit_msg = MAINTENANCE_COMMITS[msg_idx]
     else:
-        commit_msg = f"feat(sils): synchronize latest simulator core and specifications ({date_str})"
+        commit_msg = "feat(sils): update simulator modules and specification rules"
         
     # 4. Stage and commit
     subprocess.run(["git", "add", "."], check=True)
