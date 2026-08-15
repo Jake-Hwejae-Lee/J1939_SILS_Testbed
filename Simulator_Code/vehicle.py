@@ -218,8 +218,15 @@ class StaticGen:
     def _draw(self, spn: int, sp: dict, rmax: float, bits: int) -> float:
         if bits <= 4:
             return self._base[spn]
-        # 기준값 주변 ±2 % 로만 재추출 (실차의 준정적 신호는 작은 폭으로 움직인다)
-        return max(0.0, min(rmax, self._base[spn] * self.rng.uniform(0.98, 1.02)))
+        # ±1~2 LSB 가산 드리프트. 실차 준정적 신호는 최하위 눈금 단위로 움직여
+        # 갱신 한 번에 1~2비트만 뒤집힌다. 이전 판의 ±2% '곱셈' 점프는 갱신 빈도는
+        # 맞았지만 보폭이 커서 비트 플립률이 실차의 2~3.7배가 됐다 (NOTES §22C).
+        step = (sp.get("scale") or 1.0) * self.rng.choice((1, 1, 2))
+        sign = self.rng.choice((-1.0, 1.0))
+        # 기준값에서 너무 멀어지면 복귀 방향으로 (범위 끝 고착 방지)
+        if abs(self._cur[spn] - self._base[spn]) > 0.05 * rmax:
+            sign = -1.0 if self._cur[spn] > self._base[spn] else 1.0
+        return max(0.0, min(rmax, self._cur[spn] + sign * step))
 
     def value(self, sp: dict, t: float, p_change: float = None):
         spn = sp["spn"]

@@ -191,7 +191,7 @@ Note: Systems developed to | 2/2 |
 | 65203 | LFI1 | 0 | 7 | 8 | on_request | - | On request | 3/3 |
 | 65255 | VH | 0 | 6 | 8 | on_request | - | On request | 2/2 |
 | 65244 | IO | 0 | 6 | 8 | on_request | - | On request | 2/2 |
-| 65267 | VP1 | 74 | 6 | 8 | periodic_cond | 5121.4 | 1 s 
+| 65267 | VP1 | 74 | 6 | 8 | periodic | 1000 | 1 s 
  
 Note: Systems developed to  | 2/2 |
 | 65242 | SOFT | 74 | 6 | 8 | on_request | - | On request | 2/2 |
@@ -1599,7 +1599,7 @@ Note: Systems developed to  | 2/2 |
 | 235 | Engine Total Idle Hours | 5.1 | 32 | 0.05 | 0.0 | 210554060.75 | h |
 
 ### 65267 · VP1 — Vehicle Position 1
-송신 SA 74(Communications Unit, Cellular) · 우선순위 6 · 8byte · 조건부 1000/5000ms
+송신 SA 74(Communications Unit, Cellular) · 우선순위 6 · 8byte · 고정 1000ms
 관측: 1개 데이터셋 / 153건 / 실측주기 5121.42ms
 
 | SPN | 신호 | 시작비트 | 길이 | 스케일 | 오프셋 | 최대 | 단위 |

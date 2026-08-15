@@ -83,6 +83,12 @@ FORCE_SA = {
 def parse_rate(txt, observed_ms):
     """표준 규정 문자열 -> (mode, period_ms, lo, hi, note)"""
     s = "" if not isinstance(txt, str) else txt.lower().replace("_x000d_", " ")
+    # 'Note:' 이후는 비규범 각주다. VP1 처럼 각주의 구식 값(5 s)이 규정 구간에
+    # 섞여 들어와 [1000–5000 ms] 같은 유령 구간을 만든 사례가 있었다.
+    for cut in ("note:", "grandfathered"):
+        i = s.find(cut)
+        if i > 0:
+            s = s[:i]
     vals = [float(m.group(1)) * (1000 if m.group(2) == "s" else 1)
             for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(ms|s)\b", s)]
 

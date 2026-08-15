@@ -107,7 +107,12 @@ class DrivingScenario:
         # 순간 가속도 (m/s²) — 토크/제동 판정 및 SPN 1810용. 노이즈 제외한 결정론적 성분.
         accel_ms2 = ((speed_dyn - prev) / 3.6) / dt if dt > 0 else 0.0
         st.gear = gear_for(st.speed)
-        st.rpm = rpm_for(st.speed, st.gear) + self.rng.gauss(0, 6)
+        # rpm 은 목표값으로 1차 지연 이행 (τ≈0.35 s). 즉시 대입하면 변속 시
+        # 20 ms 프레임 하나에 수백 rpm 이 점프한다 — 실차 클러치 단속은
+        # 0.3~0.5 s 에 걸쳐 일어난다 (NOTES §22.2).
+        rpm_t = rpm_for(st.speed, st.gear)
+        a_r = 1.0 - math.exp(-dt / 0.35) if dt > 0 else 1.0
+        st.rpm += (rpm_t - st.rpm) * a_r + self.rng.gauss(0, 6) * math.sqrt(max(dt, 1e-3) / 0.02)
 
         # 토크/제동: 가속도(m/s²) 기반. 실차 트럭 가감속 범위 ±3 m/s² 수준
         if seg.kind == "brake" or (accel_ms2 < -0.15 and seg.kind == "decel"):
