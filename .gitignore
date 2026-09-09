@@ -47,3 +47,10 @@ sync_log.txt
 !Benchmark_Dataset/*.csv
 !Benchmark_Dataset/*.pcap
 !Benchmark_Dataset/*.pcapng
+
+# local sync automation, not part of the testbed
+daily_sync.sh
+setup_daily_schedule.sh
+sync_and_push.py
+launchd_stdout.log
+launchd_stderr.log
